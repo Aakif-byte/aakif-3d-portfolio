@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -9,17 +10,32 @@ import Navbar from "./components/Navbar.jsx";
 import SectionTitle from "./components/SectionTitle.jsx";
 import { skills, projects, experience } from "./data.js";
 
+// GitHub Pages-compatible paths for files in the public folder.
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 const fadeUp = {
   hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
 };
 
 const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL || "").trim();
 const GITHUB_URL = (import.meta.env.VITE_GITHUB_URL || "").trim();
 const LINKEDIN_URL = (import.meta.env.VITE_LINKEDIN_URL || "").trim();
 const LINKEDIN_MESSAGE_URL = LINKEDIN_URL;
-// Enter the full international number with digits only (no +, spaces or dashes).
-const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || "94779495017").replace(/\D/g, "");
+
+// International WhatsApp number: digits only.
+const WHATSAPP_NUMBER = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || "94779495017"
+).replace(/\D/g, "");
+
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hi Aakif, I found your portfolio and would like to connect."
 );
@@ -31,11 +47,20 @@ function ScrollProgress() {
     const updateProgress = () => {
       const root = document.documentElement;
       const scrollable = root.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+
+      setProgress(
+        scrollable > 0
+          ? (window.scrollY / scrollable) * 100
+          : 0
+      );
     };
 
     updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    window.addEventListener("scroll", updateProgress, {
+      passive: true
+    });
+
     window.addEventListener("resize", updateProgress);
 
     return () => {
@@ -59,86 +84,231 @@ function ScrollProgress() {
 }
 
 const serviceCards = [
-  { icon: Code2, title: "Backend Engineering", detail: "APIs, Python services and ERP workflows" },
-  { icon: Database, title: "Data Science", detail: "Analytics, forecasting and useful insights" },
-  { icon: BrainCircuit, title: "AI & Machine Learning", detail: "Applied ML, NLP and speech technologies" },
-  { icon: Smartphone, title: "Application Development", detail: "Responsive web and cross-platform mobile apps" }
+  {
+    icon: Code2,
+    title: "Backend Engineering",
+    detail: "APIs, Python services and ERP workflows"
+  },
+  {
+    icon: Database,
+    title: "Data Science",
+    detail: "Analytics, forecasting and useful insights"
+  },
+  {
+    icon: BrainCircuit,
+    title: "AI & Machine Learning",
+    detail: "Applied ML, NLP and speech technologies"
+  },
+  {
+    icon: Smartphone,
+    title: "Application Development",
+    detail: "Responsive web and cross-platform mobile apps"
+  }
 ];
 
 function Hero() {
-  return <section className="hero section-wrap" id="home">
-    <div className="hero-copy">
-      <motion.div initial="hidden" animate="show" variants={fadeUp}>
-        <div className="availability"><span className="pulse-dot"/> OPEN TO OPPORTUNITIES</div>
-        <p className="eyebrow hero-hello">HELLO, I'M</p>
-        <h1>Aakif Ahamed <span>H.</span></h1>
-        <div className="roles">Software Developer <i/> Data Scientist <i/> AI Enthusiast</div>
-        <h2 className="hero-statement">Building intelligent products<br/><span>with data & code.</span></h2>
-        <p className="hero-description">
-          I build practical software solutions by combining backend engineering,
-          data science and machine learning to solve real-world problems.
-        </p>
-        <div className="hero-actions">
-          <a className="button button-primary" href="#projects">Explore My Work <ArrowUpRight size={18}/></a>
-          <a className="button button-ghost" href="/Aakif_cv.pdf" target="_blank" rel="noreferrer"><Download size={17}/> Download CV</a>
+  return (
+    <section className="hero section-wrap" id="home">
+      <div className="hero-copy">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={fadeUp}
+        >
+          <div className="availability">
+            <span className="pulse-dot" />
+            OPEN TO OPPORTUNITIES
+          </div>
+
+          <p className="eyebrow hero-hello">HELLO, I'M</p>
+
+          <h1>
+            Aakif Ahamed <span>H.</span>
+          </h1>
+
+          <div className="roles">
+            Software Developer <i /> Data Scientist <i /> AI Enthusiast
+          </div>
+
+          <h2 className="hero-statement">
+            Building intelligent products
+            <br />
+            <span>with data & code.</span>
+          </h2>
+
+          <p className="hero-description">
+            I build practical software solutions by combining backend
+            engineering, data science and machine learning to solve
+            real-world problems.
+          </p>
+
+          <div className="hero-actions">
+            <a
+              className="button button-primary"
+              href="#projects"
+            >
+              Explore My Work <ArrowUpRight size={18} />
+            </a>
+
+            <a
+              className="button button-ghost"
+              href={asset("Aakif_cv.pdf")}
+              target="_blank"
+              rel="noreferrer"
+              download
+            >
+              <Download size={17} /> Download CV
+            </a>
+          </div>
+
+          <div className="hero-meta">
+            <span>
+              <MapPin size={16} /> Sri Lanka
+            </span>
+            <b />
+            <span>
+              <span className="status-dot" />
+              Open to opportunities
+            </span>
+          </div>
+        </motion.div>
+      </div>
+
+      <motion.div
+        className="hero-visual"
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9 }}
+      >
+        <div className="orbit orbit-one" />
+        <div className="orbit orbit-two" />
+        <div className="visual-glow" />
+
+        <div className="character-frame">
+          <motion.img
+            src={asset("images/aakif-hoodie-cutout.png")}
+            alt="Aakif standing in a black hoodie with headphones"
+            fetchPriority="high"
+            decoding="async"
+            onError={(e) => {
+              console.error("Hero image not found:", e.currentTarget.src);
+            }}
+            animate={{ y: [0, -8, 0] }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
         </div>
-        <div className="hero-meta">
-          <span><MapPin size={16}/> Sri Lanka</span><b/>
-          <span><span className="status-dot"/> Open to opportunities</span>
+
+        <div className="float-card card-backend">
+          <Code2 />
+          <span>Backend<br />Development</span>
+        </div>
+
+        <div className="float-card card-data">
+          <Database />
+          <span>Data<br />Science</span>
+        </div>
+
+        <div className="float-card card-ai">
+          <BrainCircuit />
+          <span>Machine<br />Learning</span>
+        </div>
+
+        <div className="float-card card-erp">
+          <Layers3 />
+          <span>Odoo ERP<br />Development</span>
+        </div>
+
+        <div className="float-card card-mobile">
+          <Smartphone />
+          <span>Mobile App<br />Development</span>
         </div>
       </motion.div>
-    </div>
-    <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9 }}>
-      <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-      <div className="visual-glow"/>
-      <div className="character-frame">
-        <motion.img
-          src="/images/aakif-hoodie-cutout.png"
-          alt="Aakif standing in a black hoodie with headphones"
-          fetchPriority="high"
-          decoding="async"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        />
+
+      <div className="hero-bottom">
+        <div className="quick-stats">
+          <div>
+            <strong>03+</strong>
+            <span>Featured projects</span>
+          </div>
+          <div>
+            <strong>04</strong>
+            <span>Core disciplines</span>
+          </div>
+          <div>
+            <strong>01</strong>
+            <span>Internship experience</span>
+          </div>
+          <div>
+            <strong>∞</strong>
+            <span>Curiosity to learn</span>
+          </div>
+        </div>
+
+        <a className="scroll-cue" href="#about">
+          SCROLL TO EXPLORE <ArrowDown size={15} />
+        </a>
       </div>
-      <div className="float-card card-backend"><Code2/><span>Backend<br/>Development</span></div>
-      <div className="float-card card-data"><Database/><span>Data<br/>Science</span></div>
-      <div className="float-card card-ai"><BrainCircuit/><span>Machine<br/>Learning</span></div>
-      <div className="float-card card-erp"><Layers3/><span>Odoo ERP<br/>Development</span></div>
-      <div className="float-card card-mobile"><Smartphone/><span>Mobile App<br/>Development</span></div>
-    </motion.div>
-    <div className="hero-bottom">
-      <div className="quick-stats">
-        <div><strong>03+</strong><span>Featured projects</span></div>
-        <div><strong>04</strong><span>Core disciplines</span></div>
-        <div><strong>01</strong><span>Internship experience</span></div>
-        <div><strong>∞</strong><span>Curiosity to learn</span></div>
-      </div>
-      <a className="scroll-cue" href="#about">SCROLL TO EXPLORE <ArrowDown size={15}/></a>
-    </div>
-  </section>;
+    </section>
+  );
 }
 
 function About() {
-  return <section className="section-wrap section" id="about">
-    <SectionTitle eyebrow="01 / ABOUT ME" title="Curious by nature. Builder by choice."
-      text="I enjoy turning complex ideas into useful digital products."/>
-    <div className="about-grid">
-      <div className="about-text">
-        <p className="large-copy">I'm an IT undergraduate specializing in Data Science, with hands-on experience building backend systems, AI-powered features and full-stack applications.</p>
-        <p>My interests sit at the intersection of software engineering and intelligent systems. I like understanding the problem first, choosing practical technology, and building something people can actually use.</p>
-        <p>Currently, I'm developing FinSight AI and working on research into Sinhala and Tamil reading support using speech and language technologies.</p>
-        <a className="text-link" href="#contact">Let's build something useful <ArrowUpRight size={17}/></a>
-      </div>
-      <div className="service-grid">
-        {serviceCards.map(({icon: Icon, title, detail}, i) => <motion.article className="service-card" key={title} whileHover={{ y: -5 }}>
-          <span className="service-index">0{i+1}</span><Icon size={24}/><h3>{title}</h3><p>{detail}</p>
-        </motion.article>)}
-      </div>
-    </div>
-  </section>;
-}
+  return (
+    <section className="section-wrap section" id="about">
+      <SectionTitle
+        eyebrow="01 / ABOUT ME"
+        title="Curious by nature. Builder by choice."
+        text="I enjoy turning complex ideas into useful digital products."
+      />
 
+      <div className="about-grid">
+        <div className="about-text">
+          <p className="large-copy">
+            I'm an IT undergraduate specializing in Data Science,
+            with hands-on experience building backend systems,
+            AI-powered features and full-stack applications.
+          </p>
+
+          <p>
+            My interests sit at the intersection of software engineering
+            and intelligent systems. I like understanding the problem
+            first, choosing practical technology, and building something
+            people can actually use.
+          </p>
+
+          <p>
+            Currently, I'm developing FinSight AI and working on
+            research into Sinhala and Tamil reading support using
+            speech and language technologies.
+          </p>
+
+          <a className="text-link" href="#contact">
+            Let's build something useful <ArrowUpRight size={17} />
+          </a>
+        </div>
+
+        <div className="service-grid">
+          {serviceCards.map(({ icon: Icon, title, detail }, i) => (
+            <motion.article
+              className="service-card"
+              key={title}
+              whileHover={{ y: -5 }}
+            >
+              <span className="service-index">0{i + 1}</span>
+              <Icon size={24} />
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Skills() {
   return (
@@ -150,8 +320,6 @@ function Skills() {
       />
 
       <div className="skills-showcase">
-
-        {/* LEFT: TECHNOLOGY CARDS */}
         <div className="skills-grid">
           {skills.map((group, i) => (
             <motion.div
@@ -177,7 +345,6 @@ function Skills() {
           ))}
         </div>
 
-        {/* RIGHT: WORKING CHARACTER */}
         <motion.div
           className="skills-character"
           initial={{ opacity: 0, x: 45 }}
@@ -188,9 +355,14 @@ function Skills() {
           <div className="character-glow" />
 
           <motion.img
-            src="/images/aakif-working-macbook.png"
+            src={asset("images/aakif-working-macbook.png")}
             alt="Aakif working on a MacBook"
             className="working-character-image"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              console.error("Working image not found:", e.currentTarget.src);
+            }}
             animate={{
               y: [0, -9, 0],
               rotate: [0, 0.4, 0]
@@ -210,30 +382,56 @@ function Skills() {
             </div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );
 }
 
 function Projects() {
-  return <section className="section-wrap section" id="projects">
-    <SectionTitle eyebrow="03 / SELECTED WORK" title="Projects with a purpose" text="A selection of software and research work I have been building."/>
-    <div className="projects-list">
-      {projects.map((project) => <motion.article className={`project-card ${project.accent}`} key={project.number} whileHover={{ y: -4 }}>
-        <div className="project-number">{project.number}</div>
-        <div className="project-main">
-          <span className="project-type">{project.type}</span>
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-        </div>
-        <div className="project-side"><span className="project-status"><i/>{project.status}</span><span className="project-arrow"><ArrowUpRight size={22}/></span></div>
-      </motion.article>)}
-    </div>
-  </section>;
-}
+  return (
+    <section className="section-wrap section" id="projects">
+      <SectionTitle
+        eyebrow="03 / SELECTED WORK"
+        title="Projects with a purpose"
+        text="A selection of software and research work I have been building."
+      />
 
+      <div className="projects-list">
+        {projects.map((project) => (
+          <motion.article
+            className={`project-card ${project.accent}`}
+            key={project.number}
+            whileHover={{ y: -4 }}
+          >
+            <div className="project-number">{project.number}</div>
+
+            <div className="project-main">
+              <span className="project-type">{project.type}</span>
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
+
+              <div className="project-stack">
+                {project.stack.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="project-side">
+              <span className="project-status">
+                <i />
+                {project.status}
+              </span>
+              <span className="project-arrow">
+                <ArrowUpRight size={22} />
+              </span>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Experience() {
   return (
@@ -279,8 +477,13 @@ function Experience() {
           <div className="experience-image-glow" />
 
           <motion.img
-            src="/images/aakif-tech-showcase.png"
+            src={asset("images/aakif-tech-showcase.png")}
             alt="Aakif surrounded by 3D programming technologies"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              console.error("Technology image not found:", e.currentTarget.src);
+            }}
             animate={{ y: [0, -10, 0] }}
             transition={{
               duration: 5,
@@ -299,14 +502,16 @@ function Experience() {
   );
 }
 
-
-
 function Contact() {
   const email = CONTACT_EMAIL || "aakifahamed02012003@gmail.com";
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+
+  const whatsappHref =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+
   const linkedinProfile =
     LINKEDIN_URL ||
     "https://www.linkedin.com/in/aakif-a-9a5ab2265/";
+
   const github = GITHUB_URL || "https://github.com/Aakif-byte";
 
   return (
@@ -315,17 +520,21 @@ function Contact() {
 
       <img
         className="contact-character"
-        src="/images/aakif-sitting.png"
+        src={asset("images/aakif-sitting.png")}
         alt="Aakif seated on a neon platform"
         loading="lazy"
         decoding="async"
+        onError={(e) => {
+          console.error("Contact image not found:", e.currentTarget.src);
+        }}
       />
 
       <div className="contact-content">
         <span className="eyebrow">05 / GET IN TOUCH</span>
 
         <h2>
-          Have an idea?<br />
+          Have an idea?
+          <br />
           <span>Let’s make it real.</span>
         </h2>
 
@@ -371,7 +580,11 @@ function Contact() {
         </div>
 
         <div className="social-row">
-          <a href={github} target="_blank" rel="noopener noreferrer">
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Github size={18} /> GitHub
           </a>
         </div>
@@ -380,20 +593,45 @@ function Contact() {
   );
 }
 
-
 export default function App() {
-  return <div className="app-shell">
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <div className="ambient ambient-a" aria-hidden="true"/><div className="ambient ambient-b" aria-hidden="true"/>
-    <Navbar/>
-    <ScrollProgress />
-    <main id="main-content" tabIndex="-1">
-      <Hero/><About/><Skills/><Projects/><Experience/><Contact/>
-    </main>
-    <footer className="footer section-wrap">
-      <a className="brand" href="#home"><span className="brand-mark">A.</span><span>Aakif Ahamed</span></a>
-      <p>Designed & built with curiosity <Sparkles size={14}/> © {new Date().getFullYear()} Aakif Ahamed</p>
-      <a href="#home" className="back-top">Back to top ↑</a>
-    </footer>
-  </div>;
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <div className="ambient ambient-a" aria-hidden="true" />
+      <div className="ambient ambient-b" aria-hidden="true" />
+
+      <Navbar />
+
+      <ScrollProgress />
+
+      <main id="main-content" tabIndex="-1">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+
+      <footer className="footer section-wrap">
+        <a className="brand" href="#home">
+          <span className="brand-mark">A.</span>
+          <span>Aakif Ahamed</span>
+        </a>
+
+        <p>
+          Designed & built with curiosity
+          <Sparkles size={14} />
+          © {new Date().getFullYear()} Aakif Ahamed
+        </p>
+
+        <a href="#home" className="back-top">
+          Back to top ↑
+        </a>
+      </footer>
+    </div>
+  );
 }
