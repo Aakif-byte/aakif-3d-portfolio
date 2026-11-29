@@ -1,0 +1,14 @@
+Aakif Portfolio – Contact Platform Layout
+
+Updated files in the ZIP:
+- src/App.jsx: Adds the circular stage halo and neon platform to the Contact section.
+- src/styles.css: Positions the existing sitting portrait on the lower-right platform, keeps the text and buttons on the left, and includes responsive mobile layout rules.
+- public/images/aakif-sitting.png: Original transparent sitting photo retained.
+
+To use the complete project:
+1. Extract the ZIP.
+2. Open the aakif-ahamed-portfolio folder in VS Code.
+3. Run: npm install
+4. Run: npm run dev
+
+The production build was not completed in this Linux environment because the supplied node_modules was missing Rollup's optional Linux binary. Installing dependencies afresh on your machine should install the correct platform-specific package.
