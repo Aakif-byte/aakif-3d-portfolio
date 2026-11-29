@@ -81,8 +81,10 @@ export default function Navbar() {
         ))}
       </nav>
 
-      <a className="nav-cv" href="/Aakif-Ahamed-CV.pdf" target="_blank" rel="noreferrer">
-        <Download size={16} />
+      <a
+        href={`${import.meta.env.BASE_URL}Aakif-Ahamed-CV.pdf`}
+        download="Aakif-Ahamed-CV.pdf"
+      >
         Download Resume
       </a>
     </header>
